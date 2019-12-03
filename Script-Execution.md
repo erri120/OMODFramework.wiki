@@ -229,6 +229,41 @@ var scriptFunctions = new ScriptFunctions();
 var srd = omod.RunScript(scriptFunctions); // check the overloads if you have already extract data and/or plugins!
 ```
 
-You should check if `srd != null` and `srd.CancelInstall`. 
+You should check if `srd != null` and `!srd.CancelInstall`. 
 
-TODO: ScriptReturnData
+Script Exeuction is now finished and hopefully successful but this does not mean we're done yet. `OMOD.RunScript(...)` returns `ScriptReturnData`. This special class holds all and I mean **all** information about what needs to be done next in its **rawest** form. You can either go through it yourself or use the `ScriptReturnData.Pretty(...)` function.
+
+I highly suggest taking a look at the [source code](https://github.com/erri120/OMODFramework/blob/master/OMODFramework/Classes/Misc.cs#L254) for this class to see the 4 blocks.
+
+Plugins and Data Files are seperated and come with their own bools `InstallAll*` and HashSets `Ignore*`, `Install*` and `Copy*`. Than we have load order stuff where you have information about what needs to be deactivated, what depends/conflicts on/with, what needs to load when and so on. The edits section has stuff like patching an ini or shader file, registering a new BSA, that sort of things.
+
+The `ScriptReturnData.Pretty(...)` function will only clean up the first to blocks: Plugins and Data Files. If you do not want to use the function, take at least a look at how it works to understand what to do with the data.
+
+If you do not use the pretty function, here are some tips on getting the files right:
+
+- start with `InstallAll*`, this is a bool and will tell you if we want to install all data files/plugins
+- `Install*` will contain all data files/plugins to be installed
+- `Ignore*` should be checked after those two to remove the files that should be ignored from being installed, you often see a combination of `InstallAll*` to get all files into the list and than `Ignore*` to filter out some
+
+Last: `Copy*`:
+This gets it's own little sub section due to weird nature of it. `HashSet<ScriptCopyDataFile> Copy*` contains elements of the type `ScriptCopyDataFile`. It's a simple `struct` with just a `CopyFrom` and `CopyTo` field. It is important to understand that these files or rather those paths **do not leave the extraction folder**. Both `CopyFrom` and `CopyTo` will be inside the extracted data/plugins folder:
+
+```cSharp
+//...
+var omod = new OMOD("file.omod");
+var data = omod.GetDataFiles();
+var plugin = omod.GetPlugins();
+//...
+srd.CopyPlugins.Do(p => {
+    var from = Path.Combine(plugin, p.CopyFrom);
+    var to = Path.Combine(plugin, p.CopyTo);
+    //ofc check if the file already exists
+    File.Copy(from, to);
+});
+```
+
+After moving/copying the file around in the extraction folder, be sure to install the file! The `ScriptCopyDatFile.CopyTo` needs to be installed! Don't ask why this is a thing and why most authors use `Copy` instead of `Install` in their scripts.
+
+Anyway, after you're done with `*Plugins`, do all of this again for `*Data`. Most OMODs are finished at this point but if you have complex scripts than go and check the load order and edits blocks.
+
+This has been a long article so if you have any questions, be sure to go to my [Discord](https://discordapp.com/invite/vvyP2NM) and check the support channel.
