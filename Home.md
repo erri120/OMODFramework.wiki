@@ -11,3 +11,7 @@ This Framework is available on [NuGet](https://www.nuget.org/packages/OMODFramew
 - [[Extraction]]
 - [[Creation]]
 - [[Script Execution]]
+
+## Suppport
+
+If you have any questions check my [Discord](https://discordapp.com/invite/vvyP2NM) or create an Issue on GitHub if its some exception or error.
