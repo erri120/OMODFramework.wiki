@@ -6,7 +6,7 @@ This Framework is available on [NuGet](https://www.nuget.org/packages/OMODFramew
 
 ## Usage
 
-**Before** you jump ahead and do stuff, check the [[Settings]] page!
+**Before** you jump ahead and do stuff, check the [[Settings]] and [[Logging]] pages!
 
 - [[Extraction]]
 - [[Creation]]
