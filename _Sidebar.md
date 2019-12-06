@@ -1,5 +1,6 @@
 - [[Home]]
 - [[Settings]]
+- [[Logging]]
 - [[Extraction]]
 - [[Creation]]
 - [[Script Execution]]
