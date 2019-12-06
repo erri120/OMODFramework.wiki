@@ -15,10 +15,11 @@
 | `DllPath` | `Assembly.GetExecutingAssembly().Location` | Path to the OMODFramework.dll, only used for script compilation |
 | `CodeProgress` | `null` | Custom code progress class for displaying the progress of compression/decompression |
 | `ScriptExecutionSettings` | `null` | Settings used for Script execution |
+| `LoggingSettings` | `new LoggingSettings()` | Settings used logging |
 
 I have included `MaxMemoryStreamSize` in this list because there are very special cases where you might have to change that.
 
-`ScriptExecutionSettings` are settings only used script exeuction. The default value is `null` so remember to initialize this before script execution.
+`ScriptExecutionSettings` are settings only used script execution. The default value is `null` so remember to initialize this before script execution.
 
 | Variable | Default value | Description |
 |---|---|---|
@@ -31,6 +32,15 @@ I have included `MaxMemoryStreamSize` in this list because there are very specia
 | `HandleBSAsWithInterface` | `true` | Decide if you want your script interface to handle all BSA operations. If you set this to `false` than you need to call `Framework.LoadBSAs` before script execution and `Framework.ClearBSAs` after execution |
 | `PatchWithInterface` | `true` | Decide if you want your script interface to handle the patching of data files, if this is set to `false` go to `UseSafePatching` and decide what method to use |
 | `UseSafePatching` | `true` | Safe patching will create a patch folder in the oblivion data folder instead of overwriting files in the data folder |
+
+`LoggingSettings` are settings for logging pretty much all events.
+
+| Variable | Default value | Description |
+|---|---|---|
+| `UseLogger` | `false` | Enables/Disables all logging related functions |
+| `LogToFile` | `true` | If you do not provide your own custom logger than setting this to `true` will make the framework use the internal `FileLogger` which writes all events to a file called `OMODFramework.log`. Should be set to `false` if you use your own logger  |
+| `LowestLoggingLevel` | `LoggingLevel.INFO` | The lowest logging level, everything below will not be reported |
+| `Logger` | custom internal [`FileLogger`](https://github.com/erri120/OMODFramework/blob/master/OMODFramework/Utils.cs#L37) | Here you can define you own [`ILogger`](https://github.com/erri120/OMODFramework/blob/master/OMODFramework/ILogger.cs). Do note that `ILogger.Init()` will be called the moment you set this! |
 
 ### BSA Handling
 
