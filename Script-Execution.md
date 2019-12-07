@@ -262,6 +262,8 @@ srd.CopyPlugins.Do(p => {
 });
 ```
 
+(`Do` is just a custom extension: [source](https://github.com/erri120/OMODFramework/blob/master/OMODFramework/Utils.cs#L210))
+
 After moving/copying the file around in the extraction folder, be sure to install the file! The `ScriptCopyDatFile.CopyTo` needs to be installed! Don't ask why this is a thing and why most authors use `Copy` instead of `Install` in their scripts.
 
 Anyway, after you're done with `*Plugins`, do all of this again for `*Data`. Most OMODs are finished at this point but if you have complex scripts than go and check the load order and edits blocks.
