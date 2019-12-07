@@ -32,7 +32,7 @@ var ops = new OMODCreationOptions
 {
     Name = "Something",
     Author = "erri120",
-    Email = "erri120@whyareyoudoingthis",
+    Email = "erri120@whyareyoudoingthis.com",
     Website = "https://github.com/erri120",
     Description = "The best OMOD you can find on the internet!",
     Image = "",
