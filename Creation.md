@@ -1,6 +1,6 @@
 ## OMOD Creation
 
-I have x idea why you would want to create a new `.omod` file unless you are me and need some files to unit test with. I highly discourage you to continue reading this and use the new FOMOD format for mod installation scripts. I have included the creation since it was very easy to implement and made my unit testing very easy.
+I have no idea why you would want to create a new `.omod` file unless you are me and need some files to unit test with. I highly discourage you to continue reading this and use the new FOMOD format for mod installation scripts. I have included the creation since it was very easy to implement and made my unit testing very easy.
 
 ### `OMODCreationOptions`
 
