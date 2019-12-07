@@ -44,4 +44,4 @@ I have included `MaxMemoryStreamSize` in this list because there are very specia
 
 ### BSA Handling
 
-I've imported all functions from the original OBMM that handle the BSAs. Those are not tested and may or may not work. If you have a script that needs a file from a BSA than make sure to call `Framework.LoadBSAs` **before** script execution. This function will load all BSAs using the original methods and enables the extraction of BSA files from the script. **After** you are done with this framework or after scripte execution call `Framework.ClearBSAs` to clear and dispose of all loaded BSAs.
+I've imported all functions from the original OBMM that handle the BSAs. Those are not tested and may or may not work. If you have a script that needs a file from a BSA than make sure to call `Framework.LoadBSAs` **before** script execution. This function will load all BSAs using the original methods and enables the extraction of BSA files from the script. **After** you are done with this framework, or after script execution, call `Framework.ClearBSAs` to clear and dispose of all loaded BSAs.
