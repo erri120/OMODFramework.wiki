@@ -72,7 +72,7 @@ I have yet to see this function in action. Remember to check the [[Settings]] if
 
 ### Example:
 
-Basic implemenation where everything is logged to the debug console and most things do not even return real values but simulated stuff.
+Basic implementation where everything is logged to the debug console and most things do not even return real values but simulated stuff.
 
 ```cSharp
 internal class ScriptFunctions : IScriptFunctions
@@ -226,12 +226,12 @@ var omod = new OMOD("file.omod");
 
 var scriptFunctions = new ScriptFunctions();
 
-var srd = omod.RunScript(scriptFunctions); // check the overloads if you have already extract data and/or plugins!
+var srd = ScriptRunner.RunScript(omod, scriptFunctions); // check the overloads if you have already extract data and/or plugins!
 ```
 
 You should check if `srd != null` and `!srd.CancelInstall`. 
 
-Script Exeuction is now finished and hopefully successful but this does not mean we're done yet. `OMOD.RunScript(...)` returns `ScriptReturnData`. This special class holds all and I mean **all** information about what needs to be done next in its **rawest** form. You can either go through it yourself or use the `ScriptReturnData.Pretty(...)` function.
+Script Execution is now finished and hopefully successful but this does not mean we're done yet. `ScriptRunner.RunScript(...)` returns `ScriptReturnData`. This special class holds all and I mean **all** information about what needs to be done next in its **rawest** form. You can either go through it yourself or use the `ScriptReturnData.Pretty(...)` function.
 
 I highly suggest taking a look at the [source code](https://github.com/erri120/OMODFramework/blob/master/OMODFramework/Classes/Misc.cs#L254) for this class to see the 4 blocks.
 
@@ -267,5 +267,3 @@ srd.CopyPlugins.Do(p => {
 After moving/copying the file around in the extraction folder, be sure to install the file! The `ScriptCopyDatFile.CopyTo` needs to be installed! Don't ask why this is a thing and why most authors use `Copy` instead of `Install` in their scripts.
 
 Anyway, after you're done with `*Plugins`, do all of this again for `*Data`. Most OMODs are finished at this point but if you have complex scripts than go and check the load order and edits blocks.
-
-This has been a long article so if you have any questions, be sure to go to my [Discord](https://discordapp.com/invite/vvyP2NM) and check the support channel.

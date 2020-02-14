@@ -65,9 +65,9 @@ public class CustomProgress : ICodeProgress
                 : $"Decompressing: {inSize} of {_total}");
     }
 
-    public void Dispose() 
+    public void Dispose()
     {
-        Console.WriteLine(_compressing 
+        Console.WriteLine(_compressing
                 ? $"Compressing finished."
                 : $"Decompressing finished.");
     }

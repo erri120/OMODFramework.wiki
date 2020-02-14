@@ -2,7 +2,14 @@
 
 ## Download
 
-This Framework is available on [NuGet](https://www.nuget.org/packages/OMODFramework/), [GitHub Packages](https://github.com/erri120/OMODFramework/packages/63159) and [GitHub Release](https://github.com/erri120/OMODFramework/releases).
+- `OMODFramework`: [NuGet](https://www.nuget.org/packages/OMODFramework/), [GitHub Packages](https://github.com/erri120/OMODFramework/packages/63159), [GitHub Release](https://github.com/erri120/OMODFramework/releases)
+- `OMODFramework.Scripting`: [NuGet](https://www.nuget.org/packages/OMODFramework.Scripting/), [GitHub Release](https://github.com/erri120/OMODFramework/releases)
+
+## Different Packages explained
+
+`OMODFramework` is the main project and what you will need to get. The package is .NET Standard 2.0.
+
+`OMODFramework.Scripting` is only needed if you want to execute the script for OMODs. Do note that this is .NET Framework 4.8.
 
 ## Usage
 
@@ -11,7 +18,3 @@ This Framework is available on [NuGet](https://www.nuget.org/packages/OMODFramew
 - [[Extraction]]
 - [[Creation]]
 - [[Script Execution]]
-
-## Suppport
-
-If you have any questions check my [Discord](https://discordapp.com/invite/vvyP2NM) or create an Issue on GitHub if its some exception or error.
